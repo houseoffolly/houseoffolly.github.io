@@ -3,6 +3,7 @@ import {
   alumni,
   board,
   currentVisits,
+  fellowships,
   finishedVisits,
   news,
   nightsHosted,
@@ -23,6 +24,7 @@ const nav = [
   { label: 'Policy', href: '#policy' },
   { label: 'Folly Index', href: '#index' },
   { label: 'People', href: '#people' },
+  { label: 'Fellowships', href: '#fellowships' },
   { label: 'News', href: '#news' },
   { label: 'Events', href: '#events' },
 ]
@@ -317,6 +319,95 @@ function People() {
   )
 }
 
+function Fellowships() {
+  return (
+    <section id="fellowships" className="scroll-mt-28 mx-auto max-w-7xl px-4 py-20 sm:px-8">
+      <h2 className="font-serif text-4xl sm:text-5xl">Fellowships</h2>
+      <p className="mt-4 max-w-2xl text-lg text-ink/80">
+        HOF’s competitive fellowship programs support scholars whose work advances the frontiers of snacking.
+        Funding is modest; prestige is considerable.
+      </p>
+      {fellowships.map((f) => (
+        <article key={f.id} className="mt-12 border-t-4 border-cardinal bg-stone">
+          <div className="grid gap-10 p-6 sm:p-10 lg:grid-cols-[1.4fr_1fr]">
+            <div>
+              <p className="text-xs font-semibold tracking-[0.15em] text-cardinal uppercase">
+                Call for Applications · {f.cohort}
+              </p>
+              <h3 className="mt-3 font-serif text-3xl font-semibold sm:text-4xl">{f.name}</h3>
+              <p className="mt-4 text-lg leading-relaxed text-ink/80">{f.blurb}</p>
+              <div className="mt-8 grid gap-8 sm:grid-cols-2">
+                <div>
+                  <h4 className="text-sm font-semibold tracking-[0.15em] uppercase">Eligibility</h4>
+                  <ul className="mt-3 space-y-2 text-ink/80">
+                    {f.eligibility.map((e) => (
+                      <li key={e} className="flex gap-2">
+                        <span className="text-cardinal">→</span>
+                        {e}
+                      </li>
+                    ))}
+                  </ul>
+                </div>
+                <div>
+                  <h4 className="text-sm font-semibold tracking-[0.15em] uppercase">Selection Criteria</h4>
+                  <ul className="mt-3 space-y-2 text-ink/80">
+                    {f.criteria.map((c) => (
+                      <li key={c} className="flex gap-2">
+                        <span className="text-cardinal">→</span>
+                        {c}
+                      </li>
+                    ))}
+                  </ul>
+                </div>
+              </div>
+            </div>
+            <aside className="flex flex-col gap-6 bg-white p-6 sm:p-8">
+              <div>
+                <p className="text-sm font-semibold tracking-[0.15em] text-ink/60 uppercase">Award</p>
+                <p className="mt-2 font-serif text-2xl font-semibold">{f.award}</p>
+                <p className="mt-2 text-sm text-ink/70">
+                  Disbursed by{' '}
+                  <a
+                    href={f.administrator.person.url}
+                    target="_blank"
+                    rel="noreferrer"
+                    className="font-semibold text-cardinal hover:underline"
+                  >
+                    {f.administrator.person.name}
+                  </a>
+                  , {f.administrator.role}
+                </p>
+              </div>
+              <dl className="divide-y divide-fog border-y border-fog">
+                {f.timeline.map((t) => (
+                  <div key={t.label} className="flex justify-between gap-4 py-3">
+                    <dt className="text-ink/75">{t.label}</dt>
+                    <dd className="font-semibold whitespace-nowrap text-cardinal">{t.date}</dd>
+                  </div>
+                ))}
+              </dl>
+              {f.applyUrl ? (
+                <a
+                  href={f.applyUrl}
+                  target="_blank"
+                  rel="noreferrer"
+                  className="bg-cardinal px-6 py-3 text-center font-semibold text-white transition-colors hover:bg-cardinal-dark"
+                >
+                  Apply Now
+                </a>
+              ) : (
+                <p className="border-2 border-dashed border-fog px-6 py-3 text-center font-semibold text-ink/60">
+                  Application form coming soon
+                </p>
+              )}
+            </aside>
+          </div>
+        </article>
+      ))}
+    </section>
+  )
+}
+
 function News() {
   return (
     <section id="news" className="scroll-mt-28 bg-stone">
@@ -326,7 +417,7 @@ function News() {
           <span className="hidden font-semibold text-cardinal sm:block">All News →</span>
         </div>
         <div className="mt-10 grid gap-6 md:grid-cols-2 lg:grid-cols-4">
-          {news.map((n) => (
+          {news.slice(0, 4).map((n) => (
             <article key={n.title} className="group flex flex-col bg-white p-6 shadow-sm transition hover:shadow-md">
               <p className="text-xs font-semibold tracking-[0.15em] text-cardinal uppercase">{n.kind}</p>
               <h3 className="mt-3 font-serif text-xl leading-snug font-semibold group-hover:text-cardinal">
@@ -418,12 +509,20 @@ function Engage() {
             who bring snacks, strong opinions, or both.
           </p>
         </div>
-        <a
-          href="#people"
-          className="justify-self-start border-2 border-white px-6 py-3 font-semibold transition-colors hover:bg-white hover:text-cardinal md:justify-self-end"
-        >
-          Contact the Organizing Board
-        </a>
+        <div className="flex flex-col gap-3 justify-self-start md:justify-self-end">
+          <a
+            href="#fellowships"
+            className="bg-white px-6 py-3 text-center font-semibold text-cardinal transition-colors hover:bg-white/85"
+          >
+            View Open Fellowships
+          </a>
+          <a
+            href="#people"
+            className="border-2 border-white px-6 py-3 text-center font-semibold transition-colors hover:bg-white hover:text-cardinal"
+          >
+            Contact the Organizing Board
+          </a>
+        </div>
       </div>
     </section>
   )
@@ -468,6 +567,7 @@ export default function App() {
         <Pillars />
         <FollyIndex />
         <People />
+        <Fellowships />
         <News />
         <Events />
         <Engage />
