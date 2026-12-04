@@ -104,10 +104,10 @@ const lastStart = (e: { visits: Visit[] }) =>
 
 const DAY = 86_400_000
 
-export const nightsHosted = startedVisits.reduce(
-  (sum, v) => sum + Math.max(1, (Date.parse(v.end ?? today) - Date.parse(v.start)) / DAY),
-  0,
-)
+// Open-ended visits are left out: their start is only an ordering key, not a real arrival date.
+export const nightsHosted = startedVisits
+  .filter((v) => v.end)
+  .reduce((sum, v) => sum + Math.max(1, (Date.parse(v.end!) - Date.parse(v.start)) / DAY), 0)
 
 export const visitLabel = (v: Visit) => (v.end ? formatRange(v.start, v.end) : 'In residence now')
 
