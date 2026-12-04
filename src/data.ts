@@ -56,6 +56,7 @@ const jeanette = p('Jeanette Andrews', 'https://www.jeanetteandrews.com/', 'Arti
 export const visits: Visit[] = [
   { person: p('Dae Houlihan', 'https://daeh.info/', 'Visiting Fellow in Computed Appraisals of How Everyone Feels About the Thermostat'), start: '2025-09-17', end: '2025-09-19' },
   { person: lionel, start: '2025-09-17', end: '2025-09-25' },
+  { person: p('Carolina Ortega Pérez', 'https://cortegap.github.io/', 'Visiting Fellow in Applied Cryptography of the Wi-Fi Password on the Fridge'), start: '2025-09-24', end: '2025-09-28' },
   { person: junyi, start: '2025-10-03', end: '2025-10-03' },
   { person: sarah, start: '2025-11-18', end: '2025-11-20' },
   { person: p('Katherine Mohr', 'https://katherinemohr.github.io/', 'Winter Visiting Fellow in Compiling the Group Chat into Optimized Dinner Plans'), start: '2025-12-16', end: '2025-12-17' },
@@ -64,11 +65,13 @@ export const visits: Visit[] = [
   { person: p('Alex Hwang', 'https://alexhwang.github.io/', 'Visiting Fellow in Mid-Infrared Detection of Leftovers That Have Gone Bad'), start: '2026-03-24', end: '2026-03-27' },
   { person: sarah, start: '2026-06-28', end: '2026-06-29' },
   { person: p('Michael Brocidiacono', 'https://molecularmodelinglab.github.io/members/michael-brocidiacono.html', 'Duke of Disco; Visiting Fellow in Docking Small Molecules to the Couch'), start: '2026-07-21', end: '2026-07-22' },
+  { person: p('Rachel Zoll', 'https://rachelzoll.github.io/', 'Summer Resident Fellow in Millimeter-Scale Robotics for Retrieving Things Dropped Behind the Couch'), start: '2026-08-01', end: '2026-09-02' },
   { person: p('Ke Fang', 'https://kefangpsych.github.io/intro.html', 'Visiting Fellow in the Emergence of Collective Norms Around Whose Turn It Is to Do the Dishes'), start: '2026-09-11', end: '2026-09-13' },
   { person: jeanette, start: '2026-09-29', end: '2026-10-01', room: 'Guest Room' },
   { person: junyi, start: '2026-10-01', end: '2026-10-02', room: 'Guest Room' },
   { person: p('Travis Dillon', 'https://travisadillon.com/', 'Visiting Fellow in the Layer Number of Onions Peeled for Dinner'), start: '2026-10-31', end: '2026-11-01' },
-  { person: lionel, start: '2026-11-02', end: '2026-11-04' },
+  { person: p('Asaf Etgar', 'https://asafetgar.github.io/', 'Visiting Fellow in Metric Repair of the Shortest Path to the Fridge'), start: '2026-12-01', end: '2026-12-02' },
+  { person: lionel, start: '2026-12-02', end: '2026-12-04' },
   {
     person: p('Katalina Toth', 'https://katalinatoth.github.io/katalinatoth/', 'Visiting Fellow in the Spread of Conspiracy Theories About Who Ate the Last Yogurt'),
     start: '2026-09-28', // date added to the site; used only for ordering
