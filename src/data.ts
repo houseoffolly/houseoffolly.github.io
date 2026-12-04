@@ -160,7 +160,7 @@ export const fellowships: Fellowship[] = [
       { label: 'Application deadline', date: 'Jan 15, 2027' },
       { label: 'Cheese & Chocolate Convening', date: 'Date TBD' },
     ],
-    applyUrl: '',
+    applyUrl: 'https://forms.gle/6kntc1DDFqR8Etbm7',
   },
 ]
 
