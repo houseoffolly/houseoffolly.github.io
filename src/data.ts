@@ -51,7 +51,7 @@ const lionel = p(
 )
 const sarah = p('Sarah Wu', 'https://sarahawu.github.io/', 'Visiting Fellow in Too Many Cooks: Counterfactual Blame Attribution for Kitchen Messes')
 const junyi = p('Junyi Chu', 'https://jchu10.github.io/', 'Visiting Fellow in the Developmental Science of Poking Things to See What Happens')
-const rachel = p('Rachel Zoll', 'https://rachelzoll.github.io/', 'Summer Resident Fellow in Millimeter-Scale Robotics for Retrieving Things Dropped Behind the Couch')
+const rachel = p('Rachel Zoll', 'https://rachelzoll.github.io/', 'Cheese & Chocolate Deputy Chair; Summer Resident Fellow in Couch Robotics')
 const jeanette = p('Jeanette Andrews', 'https://www.jeanetteandrews.com/', 'Artist-in-Residence; Chair of Making the Last Slice Disappear (Perceptual Illusions)')
 
 export const visits: Visit[] = [
