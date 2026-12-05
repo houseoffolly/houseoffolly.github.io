@@ -51,6 +51,7 @@ const lionel = p(
 )
 const sarah = p('Sarah Wu', 'https://sarahawu.github.io/', 'Visiting Fellow in Too Many Cooks: Counterfactual Blame Attribution for Kitchen Messes')
 const junyi = p('Junyi Chu', 'https://jchu10.github.io/', 'Visiting Fellow in the Developmental Science of Poking Things to See What Happens')
+const rachel = p('Rachel Zoll', 'https://rachelzoll.github.io/', 'Cheese & Chocolate Deputy Chair; Summer Resident Fellow in Couch Robotics')
 const jeanette = p('Jeanette Andrews', 'https://www.jeanetteandrews.com/', 'Artist-in-Residence; Chair of Making the Last Slice Disappear (Perceptual Illusions)')
 
 export const visits: Visit[] = [
@@ -65,7 +66,7 @@ export const visits: Visit[] = [
   { person: p('Alex Hwang', 'https://alexhwang.github.io/', 'Visiting Fellow in Mid-Infrared Detection of Leftovers That Have Gone Bad'), start: '2026-03-24', end: '2026-03-27' },
   { person: sarah, start: '2026-06-28', end: '2026-06-29' },
   { person: p('Michael Brocidiacono', 'https://molecularmodelinglab.github.io/members/michael-brocidiacono.html', 'Duke of Disco; Visiting Fellow in Docking Small Molecules to the Couch'), start: '2026-07-21', end: '2026-07-22' },
-  { person: p('Rachel Zoll', 'https://rachelzoll.github.io/', 'Summer Resident Fellow in Millimeter-Scale Robotics for Retrieving Things Dropped Behind the Couch'), start: '2026-08-01', end: '2026-09-02' },
+  { person: rachel, start: '2026-08-01', end: '2026-09-02' },
   { person: p('Ke Fang', 'https://kefangpsych.github.io/intro.html', 'Visiting Fellow in the Emergence of Collective Norms Around Whose Turn It Is to Do the Dishes'), start: '2026-09-11', end: '2026-09-13' },
   { person: jeanette, start: '2026-09-29', end: '2026-10-01', room: 'Guest Room' },
   { person: junyi, start: '2026-10-01', end: '2026-10-02', room: 'Guest Room' },
@@ -121,7 +122,55 @@ export function formatRange(start: string, end: string) {
   return `${md(s)} – ${md(e)}, ${e.getFullYear()}`
 }
 
+export type Fellowship = {
+  id: string
+  name: string
+  cohort: string
+  status: string
+  blurb: string
+  award: string
+  administrator: { person: Person; role: string }
+  eligibility: string[]
+  criteria: string[]
+  timeline: { label: string; date: string }[]
+  applyUrl: string // Google Form link; leave empty to show "form coming soon"
+}
+
+export const fellowships: Fellowship[] = [
+  {
+    id: 'cheese-and-chocolate',
+    name: 'The Cheese & Chocolate Fellowship',
+    cohort: 'Inaugural Cohort',
+    status: 'Accepting Applications',
+    blurb:
+      'HOF seeks one scholar to serve as the Inaugural Cheese & Chocolate Fellow and lead the first Cheese & Chocolate Convening. The Fellow will advance the frontiers of pairing research, with particular attention to whether anything goes with blue cheese.',
+    award: '$15, reimbursed from the Cheese & Chocolate Fund',
+    administrator: { person: rachel, role: 'Cheese & Chocolate Deputy Chair' },
+    eligibility: [
+      'Must be able to tell a Brie from a Camembert, or argue convincingly that it does not matter',
+      'Lactose tolerance preferred but not required',
+      'No prior fellowship experience necessary',
+    ],
+    criteria: [
+      'Intellectual merit of proposed pairings',
+      'Broader impacts on the snack table',
+      'Feasibility within budget ($15)',
+    ],
+    timeline: [
+      { label: 'Application deadline', date: 'Jan 15, 2027' },
+      { label: 'Cheese & Chocolate Convening', date: 'Date TBD' },
+    ],
+    applyUrl: 'https://forms.gle/6kntc1DDFqR8Etbm7',
+  },
+]
+
 export const news = [
+  {
+    kind: 'Announcement',
+    date: 'Dec 4, 2026',
+    title: 'HOF Launches the Cheese & Chocolate Fellowship',
+    blurb: 'Applications are open for the Inaugural Cheese & Chocolate Fellow. The award carries a $15 reimbursement from the newly endowed Cheese & Chocolate Fund. Deadline: Jan 15.',
+  },
   {
     kind: 'Milestone',
     date: 'Sep 27, 2026',
